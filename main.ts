@@ -17,13 +17,20 @@ const OUTPUT_PATH = join(OUTPUT_DIR, "entry.txt");
 const MAX_CHARS = 60;
 
 // The gate the bounty seals: UTF-8 text of 1-60 characters, not only
-// whitespace. Characters are counted as code points, the way the
-// sealed scorer counts them.
+// whitespace, and the whole entry is ONE boss name of 1-3 words.
+// Characters are counted as code points, the way the sealed scorer
+// counts them.
 function checkName(name: string, where: string): void {
   const chars = [...name].length;
   if (chars < 1 || chars > MAX_CHARS) {
     throw new Error(
       `${where}: name must be 1-${MAX_CHARS} characters, got ${chars}`,
+    );
+  }
+  const words = name.split(" ").filter((w) => w.length > 0);
+  if (words.length < 1 || words.length > 3) {
+    throw new Error(
+      `${where}: name must be 1-3 words, got ${words.length}`,
     );
   }
   if (name.trim().length === 0) {
