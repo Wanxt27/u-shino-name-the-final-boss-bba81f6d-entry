@@ -47,6 +47,11 @@ function checkName(name: string, where: string): void {
       `${where}: name must be plain ASCII, so bytes and characters agree`,
     );
   }
+  if (/[^A-Za-z ]/.test(name)) {
+    throw new Error(
+      `${where}: name must be a bare name, letters and spaces only`,
+    );
+  }
 }
 
 checkName(NAME, "entry");
